@@ -47,8 +47,14 @@ class SocowVector;
 int main() {
     SocowVector<int, 4> values;
 
+    // Пока элементов не больше 4, values использует SOO. 
     values.push_back(10);
     values.push_back(20);
+    values.push_back(30);
+    values.push_back(47);
+
+    // При превышении лимита values начинает хранить элементы в куче.
+    values.push_back(50);
 
     // Копии разделяют общее хранилище.
     auto copy = values;
